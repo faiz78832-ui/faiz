@@ -22,37 +22,162 @@
   <script>
     const mindmap = {
       "Tahap Awal": {
-        "ringkasan": "Tahap awal pembibitan kelapa sawit mencakup pemilihan benih unggul dan penentuan lokasi pembibitan yang sesuai kondisi agronomis.",
-        "Pemilihan Bibit": "Pemilihan bibit merupakan langkah pertama dan paling penting dalam kegiatan pembibitan kelapa sawit. Pada tahap ini dilakukan seleksi benih unggul yang memiliki sertifikat resmi dari lembaga pembenihan terpercaya.",
-        "Penentuan Lokasi Pembibitan": "Lokasi harus memenuhi syarat agronomis seperti tanah dengan drainase baik, tidak tergenang air, serta kemiringan landai. Lokasi juga harus mudah diakses dan dekat sumber air."
+        "ringkasan": `
+          Tahap awal pembibitan kelapa sawit mencakup pemilihan benih unggul dan
+          penentuan lokasi yang sesuai kondisi agronomis.
+        `,
+        "Pemilihan Bibit": `
+          <b>Poin Penting:</b><br>
+          • Memilih benih bersertifikat dari produsen resmi.<br>
+          • Benih harus memiliki daya kecambah tinggi dan bebas patogen.<br>
+          • Seleksi kecambah berdasarkan ukuran, warna, dan keseragaman.<br>
+        `,
+        "Penentuan Lokasi Pembibitan": `
+          <b>Poin Penting:</b><br>
+          • Tanah memiliki drainase baik.<br>
+          • Dekat sumber air.<br>
+          • Tidak tergenang.<br>
+          • Akses transportasi mudah.<br>
+        `
       },
+
       "Tahap Pre Nursery (PN)": {
-        "ringkasan": "Tahap pre nursery adalah fase awal pertumbuhan kecambah kelapa sawit dalam polibag kecil sebelum dipindah ke main nursery.",
-        "Perhitungan Lahan PN": "Menentukan luas area yang diperlukan untuk pembibitan awal (pre nursery), berdasarkan jumlah bibit dan jarak tanam antar polibag.",
-        "Perhitungan Kebutuhan Kecambah": "Menentukan jumlah kecambah kelapa sawit yang dibutuhkan, termasuk cadangan untuk antisipasi bibit rusak atau gagal tumbuh.",
-        "Penentuan Lokasi Pembibitan PN": "Lokasi PN ideal adalah area datar, mendapat sinar matahari penuh, sirkulasi udara baik, dan dekat sumber air."
+        "ringkasan": `
+          Tahap pre nursery berlangsung 2–3 bulan menggunakan polybag kecil.
+        `,
+        "Perhitungan Lahan PN": `
+          <b>Poin Penting:</b><br>
+          • Jarak antar polybag 10 cm.<br>
+          • Hitungan lahan: 10.000 polybag → ±150–200 m².<br>
+          • Disertai ruang inspeksi dan jalur air.<br>
+        `,
+        "Perhitungan Kebutuhan Kecambah": `
+          <b>Poin Penting:</b><br>
+          • Rumus: kecambah = kebutuhan bibit + 10–15% cadangan.<br>
+          • Contoh: 10.000 bibit → kecambah 11.500.<br>
+        `,
+        "Penentuan Lokasi Pembibitan PN": `
+          <b>Poin Penting:</b><br>
+          • Aman dan datar.<br>
+          • Sinar matahari cukup.<br>
+          • Sirkulasi udara baik.<br>
+        `
       },
+
       "Tahap Main Nursery (MN)": {
-        "ringkasan": "Tahap main nursery merupakan fase lanjutan untuk pertumbuhan bibit sebelum dipindah ke lapangan, dengan pemeliharaan intensif.",
-        "Persiapan Lahan dan Media Tanam MN": "Bibit dari pre nursery dipindahkan ke main nursery dengan menyiapkan lahan luas dan media tanam (tanah, pasir, pupuk kandang) yang gembur dan memiliki drainase baik.",
-        "Pemindahan Bibit dari PN ke MN": "Pemindahan dilakukan dengan hati-hati agar akar tidak rusak. Hanya bibit sehat dan seragam yang dipilih.",
-        "Pemeliharaan Bibit di MN": "Meliputi penyiraman 1–2 kali sehari, pemupukan rutin, penyiangan gulma, dan penggemburan tanah."
+        "ringkasan": `
+          Main nursery berlangsung 8–12 bulan menggunakan polybag besar.
+        `,
+        "Persiapan Lahan dan Media Tanam MN": `
+          <b>Poin Penting:</b><br>
+          • Polybag besar 40×50 cm.<br>
+          • Media: tanah gembur + pasir + pupuk kandang.<br>
+          • Drainase lancar.<br>
+        `,
+        "Pemindahan Bibit dari PN ke MN": `
+          <b>Poin Penting:</b><br>
+          • Dilakukan usia 2–3 bulan.<br>
+          • Hanya bibit sehat & seragam.<br>
+          • Dipindah beserta tanahnya (balling).<br>
+        `,
+        "Pemeliharaan Bibit di MN": `
+          <b>Poin Penting:</b><br>
+          • Penyiraman 1–2 kali/hari.<br>
+          • Pemupukan rutin.<br>
+          • Penyiangan gulma.<br>
+          • Penggemburan tanah.<br>
+        `
       },
+
       "Pengendalian Hama dan Penyakit": {
-        "ringkasan": "Pengendalian hama dan penyakit dilakukan secara terpadu untuk menjaga kesehatan bibit dan mencegah kerusakan akibat serangan patogen.",
-        "PHT dan Pencegahan": "Dilakukan monitoring rutin, sanitasi lingkungan, dan penggunaan agen hayati seperti Trichoderma untuk mencegah penyakit akar."
+        "ringkasan": `
+          Pengendalian dilakukan secara terpadu (PHT).
+        `,
+        "PHT dan Pencegahan": `
+          <b>Poin Penting:</b><br>
+          • Monitoring mingguan.<br>
+          • Sanitasi area.<br>
+          • Agen hayati (Trichoderma).<br>
+          • Pestisida bila diperlukan saja.<br>
+        `
       },
+
       "Pengelolaan Tenaga Kerja": {
-        "ringkasan": "Pengelolaan tenaga kerja mencakup pembagian tugas, penjadwalan, dan peningkatan kompetensi pekerja dalam pembibitan.",
-        "Manajemen Tenaga Kerja": "Meliputi pembagian tugas, penjadwalan kegiatan harian/mingguan, dan pelatihan tenaga kerja agar efisien dan disiplin."
+        "ringkasan": `
+          Tenaga kerja sangat penting untuk kegiatan harian pembibitan.
+        `,
+        "Manajemen Tenaga Kerja": `
+          <b>Poin Penting:</b><br>
+          • Pembagian tugas harian.<br>
+          • Penjadwalan kerja.<br>
+          • Pelatihan pekerja.<br>
+          • Pengawasan mandor.<br>
+        `
       },
+
       "Analisis Biaya Pembibitan": {
-        "ringkasan": "Analisis biaya bertujuan menghitung seluruh pengeluaran dari awal pembibitan hingga bibit siap tanam di lapangan.",
-        "Komponen Biaya": "Mencakup biaya investasi awal, bahan, tenaga kerja, serta operasional seperti bahan bakar dan transportasi."
+        "ringkasan": `
+          Analisis biaya mencakup investasi awal hingga operasional.
+        `,
+
+        "Biaya Pre-Nursery": `
+          <b>Poin Penting + Perhitungan:</b><br>
+          • 10.000 polybag kecil × Rp350 = <b>Rp3.500.000</b><br>
+          • Media tanam 15 m³ × Rp120.000 = <b>Rp1.800.000</b><br>
+        `,
+
+        "Biaya Main Nursery": `
+          <b>Poin Penting + Perhitungan:</b><br>
+          • 10.000 polybag besar × Rp900 = <b>Rp9.000.000</b><br>
+        `,
+
+        "Sistem Irigasi": `
+          <b>Poin Penting:</b><br>
+          • Pompa, selang, tandon air.<br>
+          • Estimasi biaya: <b>Rp2.000.000–Rp3.500.000</b>.<br>
+        `,
+
+        "Pembelian Benih": `
+          <b>Perhitungan:</b><br>
+          • 10.000 benih × Rp8.000 = <b>Rp80.000.000</b><br>
+        `,
+
+        "Biaya Tenaga Kerja": `
+          <b>Perhitungan:</b><br>
+          • 4 pekerja × Rp100.000 × 30 hari = <b>Rp12.000.000</b><br>
+        `,
+
+        "Biaya Pupuk dan Pestisida": `
+          <b>Perhitungan:</b><br>
+          • 10.000 bibit × Rp5.000 = <b>Rp50.000.000</b><br>
+        `,
+
+        "Biaya Peralatan": `
+          <b>Estimasi:</b> Rp2.500.000<br>
+        `,
+
+        "Biaya Perawatan Infrastruktur": `
+          <b>Estimasi:</b> Rp1.000.000 per periode.<br>
+        `,
+
+        "Biaya Cadangan": `
+          Total awal: Rp160.000.000<br>
+          10% cadangan = <b>Rp16.000.000</b><br>
+          Total akhir = <b>Rp176.000.000</b><br>
+        `
       },
+
       "Kesimpulan Akhir": {
-        "ringkasan": "Manajemen pembibitan kelapa sawit memerlukan perencanaan matang, pelaksanaan tepat, dan pengawasan berkelanjutan agar menghasilkan bibit unggul.",
-        "Ringkasan": "Manajemen pembibitan kelapa sawit mencakup perencanaan, pelaksanaan, pengawasan, dan evaluasi untuk menghasilkan bibit unggul berkualitas tinggi."
+        "ringkasan": `
+          Keseluruhan proses pembibitan memerlukan manajemen yang baik.
+        `,
+        "Ringkasan": `
+          <b>Poin Penting:</b><br>
+          • Pemilihan benih unggul sangat menentukan hasil akhir.<br>
+          • Pengelolaan PN & MN berpengaruh pada kualitas bibit.<br>
+          • PHT wajib dilakukan berkala.<br>
+          • Pengaturan biaya penting untuk efisiensi usaha.<br>
+        `
       }
     };
 

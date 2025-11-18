@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Mind Map - Pembibitan Kelapa Sawit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1> Mind Map: Pembibitan Kelapa Sawit</h1>
+  
+  <div class="container">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="content" id="contentBox">
+      <h2>Selamat Datang!</h2>
+      <p>Klik salah satu judul di kiri untuk membuka subjudul dan menampilkan isi materinya 🌿</p>
+    </div>
+  </div>
+
+  <footer>Teknik jaya selalu</footer>
+
+  <script>
+    const mindmap = {
+      "Tahap Awal": {
+        "ringkasan": "Tahap awal pembibitan kelapa sawit mencakup pemilihan benih unggul dan penentuan lokasi pembibitan yang sesuai kondisi agronomis.",
+        "Pemilihan Bibit": "Pemilihan bibit merupakan langkah pertama dan paling penting dalam kegiatan pembibitan kelapa sawit. Pada tahap ini dilakukan seleksi benih unggul yang memiliki sertifikat resmi dari lembaga pembenihan terpercaya.",
+        "Penentuan Lokasi Pembibitan": "Lokasi harus memenuhi syarat agronomis seperti tanah dengan drainase baik, tidak tergenang air, serta kemiringan landai. Lokasi juga harus mudah diakses dan dekat sumber air."
+      },
+      "Tahap Pre Nursery (PN)": {
+        "ringkasan": "Tahap pre nursery adalah fase awal pertumbuhan kecambah kelapa sawit dalam polibag kecil sebelum dipindah ke main nursery.",
+        "Perhitungan Lahan PN": "Menentukan luas area yang diperlukan untuk pembibitan awal (pre nursery), berdasarkan jumlah bibit dan jarak tanam antar polibag.",
+        "Perhitungan Kebutuhan Kecambah": "Menentukan jumlah kecambah kelapa sawit yang dibutuhkan, termasuk cadangan untuk antisipasi bibit rusak atau gagal tumbuh.",
+        "Penentuan Lokasi Pembibitan PN": "Lokasi PN ideal adalah area datar, mendapat sinar matahari penuh, sirkulasi udara baik, dan dekat sumber air."
+      },
+      "Tahap Main Nursery (MN)": {
+        "ringkasan": "Tahap main nursery merupakan fase lanjutan untuk pertumbuhan bibit sebelum dipindah ke lapangan, dengan pemeliharaan intensif.",
+        "Persiapan Lahan dan Media Tanam MN": "Bibit dari pre nursery dipindahkan ke main nursery dengan menyiapkan lahan luas dan media tanam (tanah, pasir, pupuk kandang) yang gembur dan memiliki drainase baik.",
+        "Pemindahan Bibit dari PN ke MN": "Pemindahan dilakukan dengan hati-hati agar akar tidak rusak. Hanya bibit sehat dan seragam yang dipilih.",
+        "Pemeliharaan Bibit di MN": "Meliputi penyiraman 1–2 kali sehari, pemupukan rutin, penyiangan gulma, dan penggemburan tanah."
+      },
+      "Pengendalian Hama dan Penyakit": {
+        "ringkasan": "Pengendalian hama dan penyakit dilakukan secara terpadu untuk menjaga kesehatan bibit dan mencegah kerusakan akibat serangan patogen.",
+        "PHT dan Pencegahan": "Dilakukan monitoring rutin, sanitasi lingkungan, dan penggunaan agen hayati seperti Trichoderma untuk mencegah penyakit akar."
+      },
+      "Pengelolaan Tenaga Kerja": {
+        "ringkasan": "Pengelolaan tenaga kerja mencakup pembagian tugas, penjadwalan, dan peningkatan kompetensi pekerja dalam pembibitan.",
+        "Manajemen Tenaga Kerja": "Meliputi pembagian tugas, penjadwalan kegiatan harian/mingguan, dan pelatihan tenaga kerja agar efisien dan disiplin."
+      },
+      "Analisis Biaya Pembibitan": {
+        "ringkasan": "Analisis biaya bertujuan menghitung seluruh pengeluaran dari awal pembibitan hingga bibit siap tanam di lapangan.",
+        "Komponen Biaya": "Mencakup biaya investasi awal, bahan, tenaga kerja, serta operasional seperti bahan bakar dan transportasi."
+      },
+      "Kesimpulan Akhir": {
+        "ringkasan": "Manajemen pembibitan kelapa sawit memerlukan perencanaan matang, pelaksanaan tepat, dan pengawasan berkelanjutan agar menghasilkan bibit unggul.",
+        "Ringkasan": "Manajemen pembibitan kelapa sawit mencakup perencanaan, pelaksanaan, pengawasan, dan evaluasi untuk menghasilkan bibit unggul berkualitas tinggi."
+      }
+    };
+
+    const sidebar = document.getElementById("sidebar");
+    const contentBox = document.getElementById("contentBox");
+
+    function renderSidebar() {
+      Object.entries(mindmap).forEach(([judul, subs], i) => {
+        const titleDiv = document.createElement("div");
+        titleDiv.classList.add("title");
+        titleDiv.innerHTML = `🌿 ${judul}`;
+        sidebar.appendChild(titleDiv);
+
+        Object.entries(subs).forEach(([sub, isi]) => {
+          if (sub !== "ringkasan") {
+            const subDiv = document.createElement("div");
+            subDiv.classList.add("sub");
+            subDiv.textContent = "┗ " + sub;
+            subDiv.onclick = () => showContent(sub, isi);
+            sidebar.appendChild(subDiv);
+          }
+        });
+
+        titleDiv.addEventListener("click", () => {
+          const allSubs = sidebar.querySelectorAll(".sub");
+          allSubs.forEach(s => s.classList.remove("show"));
+
+          const currentSubs = [...sidebar.querySelectorAll(".sub")].slice(
+            Object.keys(mindmap)
+              .slice(0, i)
+              .reduce((a, k) => a + Object.keys(mindmap[k]).length - 1, 0),
+            Object.keys(mindmap)
+              .slice(0, i + 1)
+              .reduce((a, k) => a + Object.keys(mindmap[k]).length - 1, 0)
+          );
+
+          currentSubs.forEach(s => s.classList.add("show"));
+          showContent(judul, subs.ringkasan);
+        });
+      });
+    }
+
+    function showContent(title, text) {
+      contentBox.classList.remove("show");
+      setTimeout(() => {
+        contentBox.innerHTML = `
+          <h2>${title}</h2>
+          <p>${text}</p>
+        `;
+        contentBox.classList.add("show");
+      }, 300);
+    }
+
+    renderSidebar();
+  </script>
+</body>
+</html>
